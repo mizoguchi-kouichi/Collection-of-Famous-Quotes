@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>一日一言 — 世界の名言</title>
+<title>一日一言 — 世界の名言（コンパクト・1/3）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:28px 16px;
+    padding:8px 16px;
     background:
       radial-gradient(circle at 15% 8%, rgba(62,207,142,0.07), transparent 42%),
       radial-gradient(circle at 88% 92%, rgba(62,207,142,0.06), transparent 45%),
@@ -87,7 +87,7 @@
 
   /* torn deckle top edge */
   .tear{
-    height:14px;
+    height:6px;
     background:var(--jade);
     clip-path: polygon(
       0% 100%, 2% 30%, 5% 90%, 8% 20%, 11% 80%, 14% 15%, 17% 70%,
@@ -100,12 +100,13 @@
 
   .frame{
     border:1px solid rgba(62,207,142,0.22);
-    margin:16px;
-    padding:44px 52px 36px;
+    margin:6px;
+    padding:14px 34px 12px;
     position:relative;
     display:grid;
-    grid-template-columns:150px 1fr;
-    column-gap:44px;
+    grid-template-columns:96px 1fr;
+    column-gap:28px;
+    align-items:center;
     overflow:hidden;
   }
 
@@ -123,38 +124,22 @@
   .frame::after{ bottom:-1px; right:-1px; border-bottom:2px solid var(--jade); border-right:2px solid var(--jade); }
 
   .watermark{
-    position:absolute;
-    right:-18px;
-    top:50%;
-    transform:translateY(-50%);
-    font-family:'Shippori Mincho', serif;
-    font-size:260px;
-    line-height:1;
-    color:var(--jade);
-    opacity:0.05;
-    pointer-events:none;
-    user-select:none;
-    z-index:0;
+    display:none;
   }
 
   .left-col{
     grid-column:1;
     border-right:1px solid rgba(62,207,142,0.18);
-    padding-right:44px;
+    padding-right:28px;
     display:flex;
     flex-direction:column;
-    justify-content:space-between;
+    justify-content:center;
     position:relative;
     z-index:1;
   }
 
   .left-mark{
-    writing-mode:vertical-rl;
-    font-size:10px;
-    letter-spacing:0.25em;
-    color:var(--ink-soft);
-    opacity:0.55;
-    margin-top:24px;
+    display:none;
   }
 
   .right-col{
@@ -171,31 +156,31 @@
   .date-block .month{
     font-family:'EB Garamond', serif;
     font-style:italic;
-    font-size:13px;
-    letter-spacing:0.12em;
+    font-size:10px;
+    letter-spacing:0.1em;
     color:var(--ink-soft);
     text-transform:uppercase;
   }
   .date-block .day{
     font-family:'EB Garamond', serif;
-    font-size:64px;
+    font-size:30px;
     color:var(--jade-bright);
     font-weight:600;
-    margin:2px 0 4px;
-    text-shadow:0 0 24px rgba(62,207,142,0.35);
+    margin:1px 0 2px;
+    text-shadow:0 0 14px rgba(62,207,142,0.35);
   }
   .date-block .weekday{
-    font-size:12px;
-    letter-spacing:0.08em;
+    font-size:10px;
+    letter-spacing:0.06em;
     color:var(--ink-soft);
   }
 
   .seal{
     position:absolute;
-    top:30px;
-    right:36px;
-    width:68px;
-    height:68px;
+    top:10px;
+    right:16px;
+    width:32px;
+    height:32px;
     border-radius:50%;
     background:radial-gradient(circle at 32% 28%, #8FF0BE, var(--seal) 55%, #1C6B45 100%);
     color:var(--seal-ink);
@@ -203,32 +188,35 @@
     align-items:center;
     justify-content:center;
     font-family:'Shippori Mincho', serif;
-    font-size:15px;
+    font-size:7.5px;
     font-weight:700;
-    letter-spacing:0.05em;
+    letter-spacing:0.02em;
     transform:rotate(-8deg);
     box-shadow:
-      0 2px 3px rgba(0,0,0,0.35) inset,
-      0 3px 6px rgba(0,0,0,0.45),
-      0 0 22px rgba(62,207,142,0.4);
+      0 1px 2px rgba(0,0,0,0.35) inset,
+      0 2px 4px rgba(0,0,0,0.45),
+      0 0 10px rgba(62,207,142,0.4);
     flex-shrink:0;
     filter:url(#roughen);
     text-align:center;
-    line-height:1.15;
+    line-height:1.05;
     writing-mode:vertical-rl;
-    padding:6px 0;
+    padding:2px 0;
     z-index:2;
   }
 
   .quote{
     font-family:'Shippori Mincho', serif;
-    font-size:25px;
-    line-height:1.85;
+    font-size:14px;
+    line-height:1.4;
     color:var(--ink);
     font-weight:500;
     letter-spacing:0.01em;
-    min-height:2.6em;
-    padding-right:66px;
+    padding-right:44px;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
   }
   .quote::before{
     content:"「";
@@ -240,65 +228,57 @@
   }
 
   .author{
-    margin-top:16px;
+    margin-top:4px;
     text-align:right;
     font-family:'EB Garamond', serif;
     font-style:italic;
-    font-size:16px;
+    font-size:11px;
     color:var(--jade-bright);
   }
   .author .country{
-    display:block;
+    display:inline;
     font-family:'Zen Kaku Gothic New', sans-serif;
     font-style:normal;
-    font-size:11px;
-    letter-spacing:0.1em;
+    font-size:9px;
+    letter-spacing:0.05em;
     color:var(--ink-soft);
-    margin-top:2px;
+    margin-left:6px;
   }
 
   .fold{
     display:flex;
     align-items:center;
-    gap:10px;
-    margin:26px 0 18px;
+    gap:6px;
+    margin:6px 0 4px;
     color:var(--jade);
   }
   .fold .dash{
     flex:1;
-    border-top:1px dashed rgba(62,207,142,0.45);
+    border-top:1px dashed rgba(62,207,142,0.4);
   }
   .fold .label{
-    font-size:11px;
-    letter-spacing:0.15em;
+    font-size:8px;
+    letter-spacing:0.1em;
     color:var(--ink-soft);
     white-space:nowrap;
   }
 
   .interp-label{
-    font-size:11px;
-    letter-spacing:0.15em;
-    color:var(--jade-bright);
-    margin-bottom:8px;
-    font-weight:700;
+    display:none;
   }
 
   .interp{
-    font-size:15.5px;
-    line-height:1.9;
+    font-size:10.5px;
+    line-height:1.45;
     color:var(--ink-soft);
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
   }
 
   .footer{
-    grid-column:1 / -1;
-    margin-top:24px;
-    padding-top:18px;
-    border-top:1px solid rgba(62,207,142,0.12);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    opacity:0.6;
+    display:none;
   }
   .footer .dot{
     width:3px;
@@ -313,48 +293,13 @@
   }
 
   .refresh-hint{
-    text-align:center;
-    margin-top:14px;
-    font-size:11px;
-    letter-spacing:0.05em;
-    color:rgba(143,173,158,0.55);
+    display:none;
   }
 
-  @media (max-width:620px){
-    .frame{
-      grid-template-columns:1fr;
-      padding:26px 22px 22px;
-    }
-    .left-col{
-      grid-column:1;
-      flex-direction:row;
-      align-items:flex-end;
-      justify-content:space-between;
-      border-right:none;
-      border-bottom:1px solid rgba(62,207,142,0.18);
-      padding-right:0;
-      padding-bottom:18px;
-      margin-bottom:20px;
-    }
-    .left-mark{
-      display:none;
-    }
-    .right-col{
-      grid-column:1;
-    }
-    .seal{
-      top:24px;
-      right:22px;
-    }
-    .quote{
-      padding-right:0;
-      font-size:20px;
-    }
-  }
-
-  @media (max-width:380px){
-    .quote{ font-size:19px; }
-    .date-block .day{ font-size:44px; }
+  @media (max-width:480px){
+    .frame{ column-gap:16px; padding:12px 18px 10px; }
+    .date-block .day{ font-size:24px; }
+    .quote{ font-size:12.5px; padding-right:38px; }
   }
 </style>
 </head>
