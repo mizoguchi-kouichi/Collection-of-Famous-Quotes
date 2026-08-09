@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一日一言 — 世界の名言</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#171717;
+    --paper:#0F1C16;
+    --paper-2:#0A1410;
+    --ink:#E7F3EC;
+    --ink-soft:#8FAD9E;
+    --jade:#3ECF8E;
+    --jade-bright:#74E6AA;
+    --jade-deep:#0E2B1E;
+    --seal:#3ECF8E;
+    --seal-ink:#07140E;
+    --line:rgba(232,243,236,0.10);
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    background:var(--bg);
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    color:var(--ink);
+  }
+
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 16px;
+    background:
+      radial-gradient(circle at 15% 8%, rgba(62,207,142,0.07), transparent 42%),
+      radial-gradient(circle at 88% 92%, rgba(62,207,142,0.06), transparent 45%),
+      var(--bg);
+  }
+
+  .stage{
+    width:100%;
+    max-width:1040px;
+    perspective:1600px;
+  }
+
+  .card{
+    position:relative;
+    background:var(--paper);
+    border-radius:2px;
+    box-shadow:
+      0 0 0 1px rgba(62,207,142,0.12),
+      0 24px 60px -20px rgba(0,0,0,0.85),
+      0 8px 24px -12px rgba(0,0,0,0.7),
+      0 0 40px -18px rgba(62,207,142,0.25);
+    overflow:hidden;
+    animation:settle 900ms cubic-bezier(.2,.9,.25,1) both;
+    transform-origin:top center;
+  }
+
+  @keyframes settle{
+    from{ transform: rotateX(8deg) translateY(-10px); opacity:0; }
+    to{ transform: rotateX(0deg) translateY(0); opacity:1; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card{ animation:none; }
+  }
+
+  /* dark stone grain */
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity:0.4;
+    mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* torn deckle top edge */
+  .tear{
+    height:14px;
+    background:var(--jade);
+    clip-path: polygon(
+      0% 100%, 2% 30%, 5% 90%, 8% 20%, 11% 80%, 14% 15%, 17% 70%,
+      20% 25%, 23% 95%, 26% 35%, 29% 85%, 32% 10%, 35% 75%, 38% 30%,
+      41% 90%, 44% 20%, 47% 80%, 50% 15%, 53% 70%, 56% 25%, 59% 95%,
+      62% 35%, 65% 85%, 68% 10%, 71% 75%, 74% 30%, 77% 90%, 80% 20%,
+      83% 80%, 86% 15%, 89% 70%, 92% 25%, 95% 95%, 98% 35%, 100% 100%
+    );
+  }
+
+  .frame{
+    border:1px solid rgba(62,207,142,0.22);
+    margin:16px;
+    padding:44px 52px 36px;
+    position:relative;
+    display:grid;
+    grid-template-columns:150px 1fr;
+    column-gap:44px;
+    overflow:hidden;
+  }
+
+  .frame::before,
+  .frame::after,
+  .corner-tl,
+  .corner-br{
+    content:"";
+    position:absolute;
+    width:16px;
+    height:16px;
+    border-color:var(--jade);
+  }
+  .frame::before{ top:-1px; left:-1px; border-top:2px solid var(--jade); border-left:2px solid var(--jade); }
+  .frame::after{ bottom:-1px; right:-1px; border-bottom:2px solid var(--jade); border-right:2px solid var(--jade); }
+
+  .watermark{
+    position:absolute;
+    right:-18px;
+    top:50%;
+    transform:translateY(-50%);
+    font-family:'Shippori Mincho', serif;
+    font-size:260px;
+    line-height:1;
+    color:var(--jade);
+    opacity:0.05;
+    pointer-events:none;
+    user-select:none;
+    z-index:0;
+  }
+
+  .left-col{
+    grid-column:1;
+    border-right:1px solid rgba(62,207,142,0.18);
+    padding-right:44px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    z-index:1;
+  }
+
+  .left-mark{
+    writing-mode:vertical-rl;
+    font-size:10px;
+    letter-spacing:0.25em;
+    color:var(--ink-soft);
+    opacity:0.55;
+    margin-top:24px;
+  }
+
+  .right-col{
+    grid-column:2;
+    min-width:0;
+    max-width:640px;
+    position:relative;
+    z-index:1;
+  }
+
+  .date-block{
+    line-height:1;
+  }
+  .date-block .month{
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:13px;
+    letter-spacing:0.12em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+  }
+  .date-block .day{
+    font-family:'EB Garamond', serif;
+    font-size:64px;
+    color:var(--jade-bright);
+    font-weight:600;
+    margin:2px 0 4px;
+    text-shadow:0 0 24px rgba(62,207,142,0.35);
+  }
+  .date-block .weekday{
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+  }
+
+  .seal{
+    position:absolute;
+    top:30px;
+    right:36px;
+    width:68px;
+    height:68px;
+    border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #8FF0BE, var(--seal) 55%, #1C6B45 100%);
+    color:var(--seal-ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Shippori Mincho', serif;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:0.05em;
+    transform:rotate(-8deg);
+    box-shadow:
+      0 2px 3px rgba(0,0,0,0.35) inset,
+      0 3px 6px rgba(0,0,0,0.45),
+      0 0 22px rgba(62,207,142,0.4);
+    flex-shrink:0;
+    filter:url(#roughen);
+    text-align:center;
+    line-height:1.15;
+    writing-mode:vertical-rl;
+    padding:6px 0;
+    z-index:2;
+  }
+
+  .quote{
+    font-family:'Shippori Mincho', serif;
+    font-size:25px;
+    line-height:1.85;
+    color:var(--ink);
+    font-weight:500;
+    letter-spacing:0.01em;
+    min-height:2.6em;
+    padding-right:66px;
+  }
+  .quote::before{
+    content:"「";
+    color:var(--jade-bright);
+  }
+  .quote::after{
+    content:"」";
+    color:var(--jade-bright);
+  }
+
+  .author{
+    margin-top:16px;
+    text-align:right;
+    font-family:'EB Garamond', serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--jade-bright);
+  }
+  .author .country{
+    display:block;
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-style:normal;
+    font-size:11px;
+    letter-spacing:0.1em;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+
+  .fold{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:26px 0 18px;
+    color:var(--jade);
+  }
+  .fold .dash{
+    flex:1;
+    border-top:1px dashed rgba(62,207,142,0.45);
+  }
+  .fold .label{
+    font-size:11px;
+    letter-spacing:0.15em;
+    color:var(--ink-soft);
+    white-space:nowrap;
+  }
+
+  .interp-label{
+    font-size:11px;
+    letter-spacing:0.15em;
+    color:var(--jade-bright);
+    margin-bottom:8px;
+    font-weight:700;
+  }
+
+  .interp{
+    font-size:15.5px;
+    line-height:1.9;
+    color:var(--ink-soft);
+  }
+
+  .footer{
+    grid-column:1 / -1;
+    margin-top:24px;
+    padding-top:18px;
+    border-top:1px solid rgba(62,207,142,0.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    opacity:0.6;
+  }
+  .footer .dot{
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:var(--jade);
+  }
+  .footer .globe{
+    font-size:10px;
+    letter-spacing:0.2em;
+    color:var(--jade);
+  }
+
+  .refresh-hint{
+    text-align:center;
+    margin-top:14px;
+    font-size:11px;
+    letter-spacing:0.05em;
+    color:rgba(143,173,158,0.55);
+  }
+
+  @media (max-width:620px){
+    .frame{
+      grid-template-columns:1fr;
+      padding:26px 22px 22px;
+    }
+    .left-col{
+      grid-column:1;
+      flex-direction:row;
+      align-items:flex-end;
+      justify-content:space-between;
+      border-right:none;
+      border-bottom:1px solid rgba(62,207,142,0.18);
+      padding-right:0;
+      padding-bottom:18px;
+      margin-bottom:20px;
+    }
+    .left-mark{
+      display:none;
+    }
+    .right-col{
+      grid-column:1;
+    }
+    .seal{
+      top:24px;
+      right:22px;
+    }
+    .quote{
+      padding-right:0;
+      font-size:20px;
+    }
+  }
+
+  @media (max-width:380px){
+    .quote{ font-size:19px; }
+    .date-block .day{ font-size:44px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="roughen">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.4"/>
+  </filter>
+</svg>
+
+<div class="stage">
+  <div class="card" id="card">
+    <div class="tear"></div>
+    <div class="frame">
+      <div class="watermark">智</div>
+      <div class="seal">今日の言葉</div>
+
+      <div class="left-col">
+        <div class="date-block">
+          <div class="month" id="month">—</div>
+          <div class="day" id="day">--</div>
+          <div class="weekday" id="weekday">—</div>
+        </div>
+        <div class="left-mark">WORLD · WISDOM</div>
+      </div>
+
+      <div class="right-col">
+        <div class="quote" id="quote-text">…</div>
+        <div class="author">
+          <span id="author-text"></span>
+          <span class="country" id="country-text"></span>
+        </div>
+
+        <div class="fold">
+          <span class="dash"></span>
+          <span class="label">MEANING</span>
+          <span class="dash"></span>
+        </div>
+
+        <div class="interp-label">解釈</div>
+        <div class="interp" id="interp-text">…</div>
+      </div>
+
+      <div class="footer">
+        <span class="globe">WORLD · WISDOM · DAILY</span>
+      </div>
+    </div>
+  </div>
+  <div class="refresh-hint">毎日、世界のどこかからひとつの言葉が届きます</div>
+</div>
+
+<script>
+const QUOTES = [
+  { q: "汝自身を知れ。", a: "ソクラテス", c: "古代ギリシャ", i: "本当の知恵は、自分が何を知らないかを認めることから始まる、という教え。他人を評価する前に、まず自分の内側を見つめる姿勢を促している。" },
+  { q: "千里の道も一歩から。", a: "老子", c: "古代中国", i: "どんなに大きな目標も、結局は目の前の小さな一歩の積み重ねでしかたどり着けない。焦らず今日の一歩を大切にすることの大切さを説いている。" },
+  { q: "己の欲せざる所は人に施すことなかれ。", a: "孔子", c: "古代中国", i: "自分がされて嫌なことは、相手にもしない。想像力を働かせて他者の立場に立つことが、思いやりの出発点だという教え。" },
+  { q: "昨日から学び、今日を生き、明日に希望を持て。大切なのは問い続けることをやめないことだ。", a: "アルベルト・アインシュタイン", c: "ドイツ／アメリカ", i: "過去に縛られすぎず、未来を恐れすぎず、今この瞬間に集中する。そして好奇心を失わないことが、人生を豊かにする鍵だという考え方。" },
+  { q: "人生とは、自転車に乗るようなものだ。倒れないためには、走り続けるしかない。", a: "アルベルト・アインシュタイン", c: "ドイツ／アメリカ", i: "立ち止まってバランスを取ろうとするより、動き続けることで初めて安定が生まれる。変化を恐れず前進すること自体が、人生の安定につながるという比喩。" },
+  { q: "私たちに奪えないものが一つだけある。それは、与えられた状況にどう向き合うかを選ぶ自由だ。", a: "ヴィクトール・フランクル", c: "オーストリア", i: "外的な自由を奪われた極限状態でも、内面の態度だけは自分で選べる。苦難の意味を見出す力こそが人間の尊厳だという思想。" },
+  { q: "光は、割れ目からこそ差し込む。", a: "ルーミー", c: "ペルシャ", i: "完璧さの中には隙間がない。傷ついた経験や弱さこそが、新しい気づきや成長が入り込む入り口になるという逆説的な励まし。" },
+  { q: "昨日のあなたを乗り越えることが、今日のあなたの仕事だ。", a: "ルーミー", c: "ペルシャ", i: "他人と比べるのではなく、過去の自分を基準に成長を測る。競争相手は常に自分自身だという考え方。" },
+  { q: "幸福とは、既に持っているものに感謝することから生まれる。", a: "エピクテトス", c: "古代ローマ", i: "外の状況ではなく、自分の受け止め方こそが幸不幸を決める。今あるものに目を向けることが、心の平静への近道だという教え。" },
+  { q: "人を判断するのではなく、理解しようとせよ。", a: "マルクス・アウレリウス", c: "古代ローマ", i: "感情的に善悪を決めつける前に、なぜその人がそう行動したのかを想像する。理解しようとする姿勢が、争いを減らすという考え。" },
+  { q: "自分の弱さを認められる強さこそ、本当の強さである。", a: "マハトマ・ガンディー", c: "インド", i: "強がって弱さを隠すのではなく、弱さを受け入れられる余裕こそが成熟した強さだという逆転の発想。" },
+  { q: "変えたい世界そのものに、自分自身がなりなさい。", a: "マハトマ・ガンディー", c: "インド", i: "誰かが変えてくれるのを待つのではなく、自分の日々の行動を通じて理想を体現していく。変化は自分から始まるという呼びかけ。" },
+  { q: "教育とは、心に火をつけることであり、器に水を満たすことではない。", a: "ウィリアム・バトラー・イェイツ", c: "アイルランド", i: "知識を詰め込むことより、学ぶ意欲そのものを育てることが本当の教育だという考え方。受け身ではなく、能動的な学びを促している。" },
+  { q: "自由とは、恐れを克服したあとに残るものだ。", a: "ネルソン・マンデラ", c: "南アフリカ", i: "恐れがなくなるのではなく、恐れを抱えたまま前に進めるようになること。それこそが本当の意味での自由だという実感のこもった言葉。" },
+  { q: "できないと思っている限り、それは本当にできないままだ。", a: "ネルソン・マンデラ", c: "南アフリカ", i: "限界の多くは、能力そのものではなく、自分の思い込みによって作られている。まず「できる」と信じることが第一歩だという考え。" },
+  { q: "困難な時代にこそ、人の本当の姿が現れる。", a: "デズモンド・ツツ", c: "南アフリカ", i: "平穏な時に見せる顔と、危機の中で見せる行動には差がある。逆境こそが、その人の価値観や誠実さを映し出すという観察。" },
+  { q: "私たちがひとつであるのは、共に生きているからだ。", a: "アフリカのウブントゥの思想", c: "アフリカ", i: "「私はあなたがいるから私である」という共同体観。個人の幸福は、周囲との関係性の中でしか成り立たないという考え方。" },
+  { q: "川の流れは、岩を避けずに、ただ岩を包みながら進む。", a: "ネイティブ・アメリカンの格言", c: "北米", i: "障害を無理に排除しようとするのではなく、しなやかに受け流しながら前へ進む。柔軟さこそが本当の強さだという自然からの教え。" },
+  { q: "大地は先祖から受け継いだものではなく、子孫から借りているものだ。", a: "ネイティブ・アメリカンの格言", c: "北米", i: "今の暮らしは未来の世代のためにもある。自分たちの世代だけの都合で使い切ってはいけない、という長期的な責任の感覚。" },
+  { q: "人はいつも、あなたの言ったことや行ったことは忘れても、あなたが与えてくれた気持ちだけは決して忘れない。", a: "マヤ・アンジェロウ", c: "アメリカ", i: "会話の内容そのものより、その場の空気や相手にどう感じさせたかが記憶に残る。言葉より態度が人の心に残るという指摘。" },
+  { q: "勇気とは、最も重要な美徳である。なぜなら、勇気なくしては他のどの美徳も安定して発揮できないからだ。", a: "マヤ・アンジェロウ", c: "アメリカ", i: "優しさも誠実さも、いざという時に行動に移す勇気がなければ意味をなさない。勇気こそがすべての美徳を支える土台だという考え。" },
+  { q: "世界を理解する唯一の方法は、行動することだ。", a: "アントワーヌ・ド・サン=テグジュペリ", c: "フランス", i: "頭の中で考えているだけでは本当の理解には届かない。実際に動き、経験することで初めて世界が見えてくるという実践主義的な言葉。" },
+  { q: "大切なものは目に見えない。心で見なければ、よく見えないんだ。", a: "アントワーヌ・ド・サン=テグジュペリ", c: "フランス", i: "外見や肩書きといった表面的な情報では、本当に価値のあるものは捉えられない。関係性や愛情は、心を使って初めて感じ取れるという教え。" },
+  { q: "人生は近くで見れば悲劇だが、遠くから見れば喜劇である。", a: "チャールズ・チャップリン", c: "イギリス", i: "渦中にいると深刻に見える出来事も、時間や距離を置いて振り返ると笑い話になることがある。視点を変えることで心が軽くなるという知恵。" },
+  { q: "一日一日を、まるで人生最後の日であるかのように生きよ。ただし、いつかまた明日が来ることも忘れずに。", a: "マハトマ・ガンディー", c: "インド", i: "今この瞬間を大切にしながらも、極端に刹那的にならず、明日への責任も持ち続ける。バランスの取れた生き方を説いている。" },
+  { q: "山を動かす者は、小さな石を運ぶことから始める。", a: "孔子", c: "古代中国", i: "壮大な目標も、最初の一歩は地味で小さい。偉業とは、目立たない作業の積み重ねの先にあるという教え。" },
+  { q: "美しさは、見る人の目の中にある。", a: "古代ギリシャの格言", c: "古代ギリシャ", i: "何を美しいと感じるかは、絶対的な基準ではなく、見る人自身の心が決めている。他人の評価軸に振り回されなくていいという解放的な視点。" },
+  { q: "静けさの中でこそ、本当の答えは聞こえてくる。", a: "老子", c: "古代中国", i: "情報や雑音に囲まれた日常から離れ、心を静める時間を持つこと。焦って結論を急ぐより、静寂の中に判断のヒントがあるという教え。" },
+  { q: "花を咲かせるために、種はまず暗い土の中に埋もれなければならない。", a: "ルーミー", c: "ペルシャ", i: "成長の前には、見えない努力や苦しい時期が必要になる。今が暗く感じられても、それは何かが育っている過程かもしれないという励まし。" },
+  { q: "海は、一滴一滴の水でできている。", a: "マザー・テレサ", c: "アルバニア／インド", i: "大きな変化は、ひとつひとつの小さな善意の積み重ねから生まれる。自分の行動が無力に思えても、確かに意味があるという言葉。" },
+  { q: "愛の反対は憎しみではなく、無関心である。", a: "エリー・ヴィーゼル", c: "ルーマニア", i: "本当に人を傷つけるのは、強い感情ではなく、存在を無視されること。関心を持ち続けること自体が、優しさの一形態だという指摘。" },
+  { q: "自分を愛することは、生涯続くロマンスの始まりである。", a: "オスカー・ワイルド", c: "アイルランド", i: "他者からの愛を求める前に、自分自身との関係を大切にする。自己肯定感が、健全な人間関係の土台になるという考え。" },
+  { q: "考える人は、疑うことを恐れない。", a: "ルネ・デカルト", c: "フランス", i: "疑問を持つことは弱さではなく、深く理解しようとする姿勢の表れ。安易に信じるより、自分の頭で問い直す勇気が知性を育てる。" },
+  { q: "人間は、自由の刑に処せられている。", a: "ジャン=ポール・サルトル", c: "フランス", i: "自由には、自分の選択に全責任を負うという重さが伴う。誰かのせいにできない代わりに、人生を自分の手で形作れるという裏返しの励まし。" },
+  { q: "誰もが天才である。しかし、木登りの能力で魚を評価すれば、魚は一生自分を無能だと思い込んで生きることになる。", a: "アルベルト・アインシュタイン(とされる格言)", c: "ドイツ／アメリカ", i: "画一的な物差しで人を測ると、その人本来の才能を見落としてしまう。自分に合った土俵を見つけることの大切さを伝えている。" },
+  { q: "旅とは、自分の家に帰るための遠回りである。", a: "松尾芭蕉", c: "日本", i: "外の世界を知ることは、結局のところ自分自身をより深く知ることにつながる。遠くへ出かけるほど、自分の輪郭がはっきりしてくるという逆説。" },
+  { q: "一期一会。", a: "千利休", c: "日本", i: "今この出会いは、二度と同じ形では訪れない。だからこそ、目の前の相手や瞬間を全力で大切にしようという茶道の心得。" },
+  { q: "千日の稽古を鍛とし、万日の稽古を錬とす。", a: "宮本武蔵", c: "日本", i: "本当の熟達には、短期間の努力では届かない、気の遠くなるような積み重ねが必要である。地道な継続こそが本物の力を作るという教え。" },
+  { q: "七転び八起き。", a: "日本のことわざ", c: "日本", i: "何度倒れても、立ち上がった回数の方が一回多ければそれでいい。失敗の数より、諦めなかった回数が人生を決めるという励まし。" },
+  { q: "雨垂れ石を穿つ。", a: "日本のことわざ", c: "日本", i: "一滴の水はどんなに小さくても、落ち続ければ硬い石さえ削ってしまう。小さな努力の継続は、いつか大きな結果を生むという教え。" },
+  { q: "静かな水ほど、深く流れる。", a: "ラテンの格言", c: "古代ローマ", i: "口数の少ない人ほど、内面に豊かな思考や感情を秘めていることがある。表面の静けさを、中身の乏しさと勘違いしてはいけないという戒め。" },
+  { q: "人は、自分が変えられることだけを心配すればいい。", a: "エピクテトス", c: "古代ローマ", i: "コントロールできないことに悩み続けるのはエネルギーの浪費である。自分の意志や行動といった、変えられる領域に集中せよという教え。" },
+  { q: "生きるとは、絶えず生まれ続けることだ。", a: "エーリッヒ・フロム", c: "ドイツ", i: "人は一度きり誕生するのではなく、日々の選択や気づきを通じて、何度も新しい自分に生まれ変わっていく。成長を止めないことの大切さ。" },
+  { q: "希望とは、目を開けたまま見る夢である。", a: "アリストテレス", c: "古代ギリシャ", i: "希望は現実逃避ではなく、現実をしっかり見た上で描く未来の姿。地に足のついた前向きさこそが本当の希望だという定義。" },
+  { q: "人生の目的は幸福になることではなく、価値あることをすることだ。", a: "レフ・トルストイ", c: "ロシア", i: "快楽や満足を追い求めるだけでなく、自分の存在が何かの役に立っているという実感こそが、深い充実感をもたらすという考え方。" },
+  { q: "木を植える最良の時期は二十年前だった。次に良い時期は、今である。", a: "中国のことわざ", c: "中国", i: "過去を悔やんでいても時間は戻らない。始めるのが遅かったと嘆くより、今この瞬間に始めることに意味があるという背中を押す言葉。" },
+  { q: "風は炎を消すが、大きな火はさらに燃え上がらせる。", a: "セネカ", c: "古代ローマ", i: "小さな決意は逆風で簡単に折れてしまうが、確固たる情熱は困難によってむしろ強くなる。信念の強さが試練への耐性を決めるという比喩。" },
+];
+
+function dayOfYear(date){
+  const start = new Date(date.getFullYear(), 0, 0);
+  const diff = date - start;
+  return Math.floor(diff / 86400000);
+}
+
+function render(){
+  const now = new Date();
+  const idx = dayOfYear(now) % QUOTES.length;
+  const pick = QUOTES[idx];
+
+  const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const weekdays = ["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"];
+
+  document.getElementById('month').textContent = months[now.getMonth()];
+  document.getElementById('day').textContent = String(now.getDate()).padStart(2,'0');
+  document.getElementById('weekday').textContent = weekdays[now.getDay()];
+
+  document.getElementById('quote-text').textContent = pick.q;
+  document.getElementById('author-text').textContent = "― " + pick.a;
+  document.getElementById('country-text').textContent = pick.c;
+  document.getElementById('interp-text').textContent = pick.i;
+}
+
+render();
+</script>
+</body>
+</html>
